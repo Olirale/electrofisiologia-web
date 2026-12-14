@@ -1,0 +1,54 @@
+---
+import Layout from '../layouts/Layout.astro';
+import '../styles/index.css';
+import { Image } from 'astro:assets';
+import equipo from '../data/equipo.json';
+
+const carpetaImagenes = '/src/assets/img/equipo/';
+const imagenes = import.meta.glob<{ default: ImageMetadata }>(
+	'/src/assets/img/equipo/*.{jpeg,jpg,png,webp}',
+	{ eager: true });
+---
+
+<Layout title="Equipo · Electrofisiología CHUAC">
+
+	<section id="equipo" class="container" style="padding-top: 14rem;">
+		<div class="section-header">
+			<span class="section-eyebrow">Profesionales</span>
+			<h2 class="section-title">Nuestro Equipo</h2>
+			<div class="gold-line"></div>
+		</div>
+
+		<section class="team-grid">
+			{equipo.map(persona => {
+				const rutaImagen = persona.imagen ? `${carpetaImagenes}${persona.imagen}` : null;
+				const imagenData = rutaImagen && imagenes[rutaImagen] ? imagenes[rutaImagen].default : null;
+				const letraPlaceholder = persona.nombre.replace('Dr/a. ', '').charAt(0);
+
+				return (
+					<div class="team-card">
+						<div class="team-image-container">
+							{imagenData ? (
+								<Image
+									src={imagenData}
+									alt={`Retrato de ${persona.nombre}`}
+									width={150}
+									height={150}
+									class="team-img"
+								/>
+							) : (
+								<div class="team-placeholder">{letraPlaceholder}</div>
+							)}
+						</div>
+						<div class="team-info">
+							<h3>{persona.nombre}</h3>
+							<span class="role">{persona.puesto}</span>
+							<p>{persona.resumen}</p>
+						</div>
+					</div>
+				);
+			})}
+		</section>
+	</section>
+
+</Layout>
