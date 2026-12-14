@@ -1,0 +1,53 @@
+---
+import Layout from '../layouts/Layout.astro';
+import '../styles/index.css';
+import videos from '../data/videos.json';
+
+const videosHome = videos;
+const base = import.meta.env.BASE_URL;
+---
+
+<Layout title="Pacientes · Electrofisiología CHUAC">
+
+	<section id="videos" class="bg-navy">
+		<div class="container" style="padding-top: 14rem;">
+			<div class="section-header invert">
+				<span class="section-eyebrow">Pacientes</span>
+				<h2 class="section-title">Aula Virtual</h2>
+				<div class="gold-line"></div>
+			</div>
+
+			<div class="videos-grid">
+				{videosHome.map(video => (
+					<div class="video-card">
+						<div class="video-thumb">
+							{video.archivo ? (
+								<video
+									src={`${base}/${video.archivo}`}
+									poster={video.poster ? `${base}/${video.poster}` : undefined}
+									title={video.titulo}
+									controls
+									preload="none"
+									playsinline>
+								</video>
+							) : (
+								<iframe
+									src={video.url}
+									title={video.titulo}
+									loading="lazy"
+									allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+									allowfullscreen>
+								</iframe>
+							)}
+						</div>
+						<div class="video-info">
+							<span class="tag-video">{video.tipo}</span>
+							<h4>{video.titulo}</h4>
+						</div>
+					</div>
+				))}
+			</div>
+		</div>
+	</section>
+
+</Layout>
